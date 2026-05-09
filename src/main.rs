@@ -43,23 +43,23 @@ fn display_best_solution(
 
     // Draw axes + grid
     chart.configure_mesh().draw()?;
-    let line_points=get_points_to_draw_line(xmin,xmax,solution);
+    let line_points = get_points_to_draw_line(xmin, xmax, solution);
     let draw_points = points
         .iter()
-        .map(|point| Circle::new((point.x , point.y ), 5, RED.filled()));
+        .map(|point| Circle::new((point.x, point.y), 5, RED.filled()));
 
     chart.draw_series(draw_points);
     chart.draw_series(LineSeries::new(line_points, &BLUE));
 
     Ok(())
 }
-fn get_points_to_draw_line(mut xmin:  f64, xmax: f64,solution:&Solution) -> Vec<(f64, f64)> {
-    let step_size=0.01f64;
-    let mut result:Vec<(f64,f64)>=Vec::new();
-    while xmin<=xmax{
-        let function_value=get_value_at(&solution.coafficients,xmin as f64);
-        result.push((xmin,function_value));
-        xmin+=step_size;
+fn get_points_to_draw_line(mut xmin: f64, xmax: f64, solution: &Solution) -> Vec<(f64, f64)> {
+    let step_size = 0.01f64;
+    let mut result: Vec<(f64, f64)> = Vec::new();
+    while xmin <= xmax {
+        let function_value = get_value_at(&solution.coafficients, xmin as f64);
+        result.push((xmin, function_value));
+        xmin += step_size;
     }
 
     return result;
@@ -156,8 +156,11 @@ fn fill_the_gap_with_new_elements(old_solutions: &mut Vec<Solution>, full_count:
 }
 
 fn main() {
-    let test_points = vec![Point { x: 5.0, y: 13.0 }, Point { x: 6.0, y: 22.0 }];
-    let num_coafficients = 3;
+    let test_points = vec![
+        Point { x: 5.0, y: 13.0 }, 
+        Point { x: 6.0, y: 22.0 },
+        Point{x:0.0, y:40.0}];
+    let num_coafficients = 4;
     let num_solutions = 100;
     let num_cycles = 2000;
     let mut solutions = init_random_solutions(num_solutions, num_coafficients);
